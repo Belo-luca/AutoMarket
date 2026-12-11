@@ -1,0 +1,17 @@
+# Configurazioni locali
+/App/config.php
+.env
+.env.*
+
+# Fotografie caricate dagli utenti
+/uploads/*
+!/uploads/.gitkeep
+
+# File temporanei
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+
+# Dipendenze PHP, se verranno utilizzate
+/vendor/
