@@ -1,4 +1,3 @@
-
 # AutoMarket
 
 AutoMarket è un progetto sviluppato in PHP e MySQL per la compravendita di automobili usate.
@@ -24,22 +23,11 @@ AutoMarket è un progetto sviluppato in PHP e MySQL per la compravendita di auto
 - Aggiunta delle automobili ai preferiti.
 - Visualizzazione dei dettagli delle automobili.
 
-## Installazione
-
-1. Installare XAMPP.
-2. Avviare Apache e MySQL.
-3. Clonare il repository dentro `htdocs`.
-4. Creare il database `automarket` tramite phpMyAdmin.
-5. Importare `database/automarket.sql`.
-6. Copiare `App/config.example.php` in `App/config.php`.
-7. Configurare le credenziali del database.
-
-## Avvio
-
-Aprire nel browser:
-
-http://localhost/AutoMarket/
-
 ## Stato del progetto
 
 In sviluppo.
+
+## Informazioni utili e link utili
+
+Esempio di interfaccia grafica su [Figma](https://www.figma.com/design/g1c7J9yaqpLpPjH0w5Fqb6/AutoMarket?node-id=0-1&t=r8N4zV0jB5j0F3T6-1)
+Link con appunti utili su [google docs](https://docs.google.com/document/d/1I2EIpxV231B1ul_4i1qSDI9Y1jbH5bVOsE-IDpFLCpU/edit?usp=sharing)
