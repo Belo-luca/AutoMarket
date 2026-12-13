@@ -1,4 +1,6 @@
-/* Stile semplice di AutoMarket */
+/* ==========================================================================
+   1. VARIABILI GLOBALI E STILI BASE
+   ========================================================================== */
 
 :root {
     --rosso: #c83d4b;
@@ -9,14 +11,7 @@
     --bordo: #e8e8e8;
 }
 
-*,
-*::before,
-*::after {
-    box-sizing: border-box;
-}
-
 body {
-    margin: 0;
     background: var(--sfondo);
     color: var(--testo);
     font-family: "Inter", sans-serif;
@@ -27,15 +22,20 @@ a {
     text-decoration: none;
 }
 
-/* Header */
+/* ==========================================================================
+   2. HEADER E NAVIGAZIONE
+   ========================================================================== */
+
+/* Barra superiore fissa allo scorrimento */
 .site-header {
     position: sticky;
     top: 0;
     z-index: 1000;
-    background-color: #F3F0EB;
+    background-color: #f3f0eb;
     border-bottom: 1px solid var(--bordo);
 }
 
+/* Logo principale e sottotitolo */
 .logo {
     color: var(--testo);
     font-size: 23px;
@@ -55,6 +55,7 @@ a {
     font-weight: 500;
 }
 
+/* Link del menu centrale */
 .nav-link {
     color: #555;
     font-size: 14px;
@@ -66,6 +67,7 @@ a {
     color: var(--rosso);
 }
 
+/* Azioni utente a destra (Preferiti, Account, Aggiungi) */
 .header-actions {
     display: flex;
     align-items: center;
@@ -81,7 +83,17 @@ a {
 .header-link i {
     margin-right: 5px;
 }
+    
+.header-link:hover {
+    color: var(--rosso);
+}
 
+
+/* ==========================================================================
+   3. PULSANTI RIUTILIZZABILI
+   ========================================================================== */
+
+/* Pulsante principale rosso */
 .btn-main {
     padding: 11px 17px;
     border: 0;
@@ -97,26 +109,28 @@ a {
     color: #fff;
 }
 
-.aggiungi{
-    background: #F3F0EB;
-    color: #22232A;
-    border: 2px solid #E4E5E6;
+/* Variante secondaria per "Aggiungi veicolo" */
+.aggiungi {
+    background: #f3f0eb;
+    color: #22232a;
+    border: 2px solid #e4e5e6;
 }
 
-.aggiungi:hover{
+.aggiungi:hover {
     background: #d9d6d2;
-    color: black;
-    border: 2px solid #d9d6d2;
+    color: #000;
+    border-color: #d9d6d2;
 }
 
-/* Pulsante menu a pistone */
+/* ==========================================================================
+   4. PULSANTE MENU MOBILE A PISTONE (SVG ANIMATO)
+   ========================================================================== */
+
+/* Contenitore del pulsante */
 .piston-btn {
-    --bg-panel: #e11d48;
-    --bg-hover: #e11d48;
     --accent: #e11d48;
+    --accent-hover: #be123c;
     --accent-soft: rgba(225, 29, 72, 0.16);
-    --text-main: #f8fafc;
-    --border: rgba(255, 255, 255, 0.08);
     --transition: 0.32s cubic-bezier(0.22, 1, 0.36, 1);
 
     width: 48px;
@@ -124,15 +138,15 @@ a {
     padding: 0;
     display: grid;
     place-items: center;
-    background: var(--bg-panel);
-    border: 1px solid var(--border);
+    background: var(--accent);
+    border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 12px;
     cursor: pointer;
     transition: border-color var(--transition), background var(--transition), transform 0.2s ease;
 }
 
 .piston-btn:hover {
-    background: var(--bg-hover);
+    background: var(--accent-hover);
     border-color: rgba(255, 255, 255, 0.22);
 }
 
@@ -140,6 +154,7 @@ a {
     transform: scale(0.95);
 }
 
+/* Tratti dell'icona pistone */
 .piston-svg {
     width: 26px;
     height: 26px;
@@ -150,7 +165,7 @@ a {
 .piston-ring-1,
 .piston-ring-2,
 .piston-rod {
-    stroke: var(--text-main);
+    stroke: #f8fafc;
     stroke-width: 2.2;
     stroke-linecap: round;
     stroke-linejoin: round;
@@ -159,12 +174,14 @@ a {
     transition: transform var(--transition), opacity 0.2s ease;
 }
 
+/* Micro-animazione del pistone al passaggio del mouse */
 .piston-btn:hover .piston-head,
 .piston-btn:hover .piston-ring-1,
 .piston-btn:hover .piston-ring-2 {
     transform: translateY(-1.5px);
 }
 
+/* Croce di chiusura (nascosta di default) */
 .close-cross {
     stroke: var(--accent);
     stroke-width: 2.4;
@@ -175,6 +192,7 @@ a {
     transition: transform var(--transition), opacity 0.2s ease;
 }
 
+/* Stato aperto del menu: sparisce il pistone, appare la croce */
 .piston-btn[aria-expanded="true"] {
     border-color: var(--accent);
     background: var(--accent-soft);
@@ -193,13 +211,17 @@ a {
     transform: scale(1) rotate(0deg);
 }
 
+/* Nasconde il pulsante su schermi desktop */
 @media (min-width: 992px) {
     .piston-btn {
         display: none;
     }
 }
 
-/* Hero */
+/* ==========================================================================
+   5. SEZIONE HERO (BANNER PRINCIPALE)
+   ========================================================================== */
+
 .hero {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -210,6 +232,7 @@ a {
     background: #eeeae2;
 }
 
+/* Colonna sinistra: testi e pulsante */
 .hero-text {
     display: flex;
     flex-direction: column;
@@ -240,6 +263,7 @@ a {
     font-size: 14px;
 }
 
+/* Colonna destra: immagine in evidenza */
 .hero-image {
     position: relative;
     min-height: 300px;
@@ -248,24 +272,13 @@ a {
 .hero-image img {
     width: 100%;
     height: 100%;
-    min-height: 300px;
     object-fit: cover;
 }
 
-.image-label,
-.car-tag {
-    position: absolute;
-    top: 14px;
-    left: 14px;
-    padding: 6px 9px;
-    border-radius: 4px;
-    background: #fff;
-    color: var(--rosso);
-    font-size: 9px;
-    font-weight: 800;
-}
+/* ==========================================================================
+   6. COLONNE HOME (PREFERITI E AREA PERSONALE)
+   ========================================================================== */
 
-/* Sezioni */
 .home-columns {
     display: grid;
     grid-template-columns: 1.5fr 1fr;
@@ -273,6 +286,7 @@ a {
     margin-bottom: 38px;
 }
 
+/* Riquadro bianco comune alle due sezioni */
 .section-block {
     padding: 21px;
     border: 1px solid var(--bordo);
@@ -280,6 +294,7 @@ a {
     background: #fff;
 }
 
+/* Intestazione delle sezioni (titolo + sottotitolo + link) */
 .section-heading {
     display: flex;
     align-items: center;
@@ -307,6 +322,7 @@ a {
     white-space: nowrap;
 }
 
+/* Box stato vuoto dei preferiti */
 .empty-favorites {
     display: flex;
     align-items: center;
@@ -331,6 +347,7 @@ a {
     font-size: 11px;
 }
 
+/* Link rapidi dell'area personale */
 .personal-link {
     display: flex;
     justify-content: space-between;
@@ -344,25 +361,30 @@ a {
     color: var(--rosso);
 }
 
-/* Card automobili */
+/* ==========================================================================
+   7. ANTEPRIMA CATALOGO E CARD AUTOMOBILI
+   ========================================================================== */
+
 .catalog-preview {
     margin-bottom: 55px;
 }
 
+/* Singola card auto */
 .car-card {
     height: 100%;
     overflow: hidden;
     border: 1px solid var(--bordo);
     border-radius: 10px;
     background: #fff;
-    transition: transform .2s, box-shadow .2s;
+    transition: transform 0.2s, box-shadow 0.2s;
 }
 
 .car-card:hover {
     transform: translateY(-3px);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, .07);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.07);
 }
 
+/* Foto dell'auto con badge stato e tasto preferiti */
 .car-photo {
     position: relative;
     height: 190px;
@@ -375,14 +397,26 @@ a {
     object-fit: cover;
 }
 
+.car-tag {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    padding: 6px 9px;
+    border-radius: 4px;
+    background: #fff;
+    color: var(--rosso);
+    font-size: 9px;
+    font-weight: 800;
+}
+
 .favorite-button {
     position: absolute;
     top: 12px;
     right: 12px;
     display: grid;
+    place-items: center;
     width: 32px;
     height: 32px;
-    place-items: center;
     border: 0;
     border-radius: 50%;
     background: #fff;
@@ -390,6 +424,7 @@ a {
     font-size: 16px;
 }
 
+/* Corpo testuale della card */
 .car-info {
     padding: 16px;
 }
@@ -406,6 +441,7 @@ a {
     font-size: 11px;
 }
 
+/* Dettagli tecnici (anno, km, alimentazione) */
 .car-details {
     display: flex;
     flex-wrap: wrap;
@@ -420,6 +456,7 @@ a {
     margin-right: 3px;
 }
 
+/* Parte inferiore: prezzo e link dettaglio */
 .car-bottom {
     display: flex;
     align-items: center;
@@ -444,35 +481,24 @@ a {
     color: var(--rosso);
 }
 
-/* Footer */
-.site-footer {
-    padding: 20px 0;
-    border-top: 1px solid var(--bordo);
-    background: #E4E5E6;
-    color: var(--grigio);
-    font-size: 10px;
-}
+/* ==========================================================================
+   9. MEDIA QUERIES (RESPONSIVE)
+   ========================================================================== */
 
-.site-footer .container {
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
-}
-
-.site-footer strong {
-    color: var(--testo);
-}
-
-/* Smartphone */
-@media (max-width: 767px) {
+/* Tablet e menu mobile collassato */
+@media (max-width: 991.98px) {
     .header-actions {
         align-items: flex-start;
         flex-direction: column;
         gap: 13px;
         padding: 15px 0;
     }
+}
 
-    .hero {
+/* Smartphone */
+@media (max-width: 767px) {
+    .hero,
+    .home-columns {
         grid-template-columns: 1fr;
     }
 
@@ -480,14 +506,9 @@ a {
         padding: 30px 25px;
     }
 
-    .hero-image,
-    .hero-image img {
+    .hero-image {
         min-height: 190px;
         max-height: 220px;
-    }
-
-    .home-columns {
-        grid-template-columns: 1fr;
     }
 
     .section-heading {

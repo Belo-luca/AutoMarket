@@ -1,6 +1,14 @@
 <?php
+Session_start();
+/*
+$_SESSION["loggato"] = true;
+$_SESSION["nome"] = "Mario";
+*/
+if (isset($_SESSION["loggato"]) && $_SESSION["loggato"] === true) {
+}
 $automobili = [
     [
+        "id" => 1,
         "marca" => "Fiat",
         "modello" => "500",
         "versione" => "1.0 Hybrid Dolcevita",
@@ -11,6 +19,7 @@ $automobili = [
         "foto" => "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=900"
     ],
     [
+        "id" => 2,
         "marca" => "Peugeot",
         "modello" => "208",
         "versione" => "PureTech 100 Allure",
@@ -21,6 +30,7 @@ $automobili = [
         "foto" => "https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=900"
     ],
     [
+        "id" => 3,
         "marca" => "Jeep",
         "modello" => "Avenger",
         "versione" => "1.2 Turbo Longitude",
@@ -38,13 +48,12 @@ $automobili = [
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AutoMarket | Trova la tua prossima auto</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <title>AutoMarket</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
 
@@ -56,6 +65,7 @@ $automobili = [
                 Auto<span>Market</span>
                 <small>by Luca Belometti</small>
             </a>
+
             <button
                 id="burgerBtn"
                 class="piston-btn"
@@ -80,12 +90,22 @@ $automobili = [
 
             <div class="collapse navbar-collapse" id="menu">
                 <ul class="navbar-nav mx-auto">
-                    <li class="nav-item"><a class="nav-link active" href="index.php"><i class="fa-solid fa-house me-2"></i>Home</a></li>
-                    <li class="nav-item"><a class="nav-link" href="catalogo.php">Catalogo</a></li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.php"><i class="bi bi-house-door me-1"></i>Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="catalogo.php">Catalogo</a>
+                    </li>
                 </ul>
                 <div class="header-actions d-flex align-items-center gap-3">
                     <a href="preferiti.php" class="header-link"><i class="bi bi-heart"></i> Preferiti</a>
-                    <a href="login.php" class="header-link"><i class="bi bi-person"></i> Il mio account</a>
+                    <a href="login.php" class="header-link"><i class="bi bi-person"></i>
+                        <?php if (isset($_SESSION["loggato"]) && $_SESSION["loggato"] === true): ?>
+                            <?php echo htmlspecialchars($_SESSION["nome"]); ?>
+                        <?php else: ?>
+                            Accedi
+                        <?php endif; ?>
+                    </a>
                     <a href="login.php" class="btn btn-main btn-sm aggiungi"><i class="bi bi-plus-lg"></i> Aggiungi veicolo</a>
                 </div>
             </div>
@@ -104,41 +124,43 @@ $automobili = [
                 <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1200" alt="Automobile in evidenza">
             </div>
         </section>
-        <section class="home-columns">
-            <div class="section-block favorites-block">
-                <div class="section-heading">
-                    <div>
-                        <h2>I tuoi preferiti</h2>
-                        <p>Le auto che hai salvato</p>
+        <?php if (isset($_SESSION["loggato"]) && $_SESSION["loggato"] === true): ?>
+            <section class="home-columns">
+                <div class="section-block favorites-block">
+                    <div class="section-heading">
+                        <div>
+                            <h2>I tuoi preferiti</h2>
+                            <p>Le auto che hai salvato</p>
+                        </div>
+                        <a href="preferiti.php" class="small-link">Vedi tutti <i class="bi bi-arrow-right"></i></a>
                     </div>
-                    <a href="preferiti.php" class="small-link">Vedi tutti <i class="bi bi-arrow-right"></i></a>
-                </div>
-                <div class="empty-favorites">
-                    <i class="bi bi-heart"></i>
-                    <div>
-                        <strong>Non hai ancora preferiti</strong>
-                        <p>Accedi e salva le auto che ti interessano.</p>
+                    <div class="empty-favorites">
+                        <i class="bi bi-heart"></i>
+                        <div>
+                            <strong>Non hai ancora preferiti</strong>
+                            <p>Accedi e salva le auto che ti interessano.</p>
+                        </div>
                     </div>
                 </div>
-            </div>
+                <div class="section-block personal-block">
+                    <div class="section-heading">
+                        <div>
+                            <h2>Benvenuto\a <?= htmlspecialchars($_SESSION["nome"]) ?></h2>
+                            <p>Gestisci il tuo account</p>
+                        </div>
+                    </div>
+                    <a href="login.php" class="personal-link">
+                        <span><i class="bi bi-person"></i> Il mio account</span>
+                        <i class="bi bi-arrow-right"></i>
+                    </a>
+                    <a href="login.php" class="personal-link">
+                        <span><i class="bi bi-plus-circle"></i> Aggiungi veicolo</span>
+                        <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+            </section>
+        <?php endif; ?>
 
-            <div class="section-block personal-block">
-                <div class="section-heading">
-                    <div>
-                        <h2>Area personale</h2>
-                        <p>Gestisci il tuo account</p>
-                    </div>
-                </div>
-                <a href="login.php" class="personal-link">
-                    <span><i class="bi bi-person"></i> Il mio account</span>
-                    <i class="bi bi-arrow-right"></i>
-                </a>
-                <a href="login.php" class="personal-link">
-                    <span><i class="bi bi-plus-circle"></i> Aggiungi veicolo</span>
-                    <i class="bi bi-arrow-right"></i>
-                </a>
-            </div>
-        </section>
         <section class="catalog-preview">
             <div class="section-heading">
                 <div>
@@ -153,7 +175,10 @@ $automobili = [
                     <div class="col-md-6 col-lg-4">
                         <article class="car-card">
                             <div class="car-photo">
-                                <img src="<?= htmlspecialchars($auto["foto"]) ?>" alt="<?= htmlspecialchars($auto["marca"] . " " . $auto["modello"]) ?>">
+                                <img
+                                    src="<?= htmlspecialchars($auto["foto"]) ?>"
+                                    alt="<?= htmlspecialchars($auto["marca"] . " " . $auto["modello"]) ?>"
+                                    loading="lazy">
                                 <span class="car-tag">Disponibile</span>
                                 <button class="favorite-button" type="button" aria-label="Aggiungi ai preferiti">
                                     <i class="bi bi-heart"></i>
@@ -172,7 +197,7 @@ $automobili = [
 
                                 <div class="car-bottom">
                                     <strong>€ <?= htmlspecialchars($auto["prezzo"]) ?></strong>
-                                    <a href="dettaglio.php" class="view-link">Vedi auto <i class="bi bi-arrow-right"></i></a>
+                                    <a href="dettaglio.php?id=<?= (int)$auto["id"] ?>" class="view-link">Vedi auto <i class="bi bi-arrow-right"></i></a>
                                 </div>
                             </div>
                         </article>
@@ -180,15 +205,7 @@ $automobili = [
                 <?php endforeach; ?>
             </div>
         </section>
-
     </main>
-
-    <footer class="site-footer">
-        <div class="container">
-            <span><strong>AutoMarket</strong> / by Luca Belometti</span>
-            <span>Trova la tua prossima auto.</span>
-        </div>
-    </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="assets/js/main.js"></script>
