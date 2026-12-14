@@ -1,14 +1,25 @@
 <?php
+include_once 'db.php';
 session_start();
-$_SESSION["loggato"] = true;
-$_SESSION["nome"] = "Mario";
-/*
-$_SESSION["loggato"] = true;
-$_SESSION["nome"] = "Mario";
-*/
-if (isset($_SESSION["loggato"]) && $_SESSION["loggato"] === true) {
+
+$query = "SELECT id FROM automobili;";
+$risultato = mysqli_query($link, $query);
+
+$tuttiId = [];
+while ($riga = mysqli_fetch_assoc($risultato)) {
+    $tuttiId[] = $riga['id'];
 }
-include 'includes/header.php';
+
+$idCasuali = [];
+if (count($tuttiId) >= 3) {
+    $chiaviCasuali = array_rand($tuttiId, 3);
+    
+    foreach ($chiaviCasuali as $chiave) {
+        $idCasuali[] = $tuttiGliId[$chiave];
+    }
+}
+
+
 $automobili = [
     [
         "id" => 1,
@@ -61,7 +72,8 @@ $automobili = [
 </head>
 
 <body>
-    <main class="container">
+    <?php include 'includes/header.php'; ?>
+    <main class="container">    
         <section class="hero">
             <div class="hero-text">
                 <span class="eyebrow">AUTO USATE, SCELTE CON CURA</span>
