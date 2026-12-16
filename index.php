@@ -2,6 +2,9 @@
 include_once 'db.php';
 session_start();
 
+$_SESSION['loggato'] = TRUE;
+$_SESSION['nome'] = 'marco';
+
 $query = "SELECT id FROM automobili;";
 $risultato = mysqli_query($link, $query);
 
@@ -13,48 +16,42 @@ while ($riga = mysqli_fetch_assoc($risultato)) {
 $idCasuali = [];
 if (count($tuttiId) >= 3) {
     $chiaviCasuali = array_rand($tuttiId, 3);
-    
+
     foreach ($chiaviCasuali as $chiave) {
-        $idCasuali[] = $tuttiGliId[$chiave];
+        $idCasuali[] = $tuttiId[$chiave];
     }
 }
 
+$automobili = [];
+$pieno = false;
+$pos_automobili = [];
+do {
+    if (!empty($idCasuali)) {
+        $placeholders = implode(',', array_fill(0, count($idCasuali), '?'));
+        $tipi = str_repeat('i', count($idCasuali));
 
-$automobili = [
-    [
-        "id" => 1,
-        "marca" => "Fiat",
-        "modello" => "500",
-        "versione" => "1.0 Hybrid Dolcevita",
-        "anno" => 2023,
-        "km" => "24.800",
-        "alimentazione" => "Hybrid",
-        "prezzo" => "13.490",
-        "foto" => "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=900"
-    ],
-    [
-        "id" => 2,
-        "marca" => "Peugeot",
-        "modello" => "208",
-        "versione" => "PureTech 100 Allure",
-        "anno" => 2024,
-        "km" => "15.500",
-        "alimentazione" => "Benzina",
-        "prezzo" => "17.900",
-        "foto" => "https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=900"
-    ],
-    [
-        "id" => 3,
-        "marca" => "Jeep",
-        "modello" => "Avenger",
-        "versione" => "1.2 Turbo Longitude",
-        "anno" => 2025,
-        "km" => "8.200",
-        "alimentazione" => "Benzina",
-        "prezzo" => "21.900",
-        "foto" => "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=900"
-    ]
-];
+        $stmt = mysqli_prepare($link, "SELECT * FROM automobili WHERE id IN ($placeholders)");
+        mysqli_stmt_bind_param($stmt, $tipi, ...array_values($idCasuali));
+        mysqli_stmt_execute($stmt);
+
+        $risultatoAuto = mysqli_stmt_get_result($stmt);
+        while ($riga = mysqli_fetch_assoc($risultatoAuto)) {
+            $pos_automobili[] = $riga;
+        }
+        for ($i = 0; $i < count($pos_automobili); $i++) {
+            if ($_SESSION["id"] == $pos_automobili[$i]["utente_id"]) {
+                for ($j = 0; $j < count($pos_automobili); $j++) {
+                    $pos_automobili[$j] = null;
+                }
+                break;
+            }
+        }
+        mysqli_stmt_close($stmt);
+    }
+    $pieno = true;
+} while (!$pieno);
+
+
 ?>
 <!DOCTYPE html>
 <html lang="it">
@@ -73,7 +70,7 @@ $automobili = [
 
 <body>
     <?php include 'includes/header.php'; ?>
-    <main class="container">    
+    <main class="container">
         <section class="hero">
             <div class="hero-text">
                 <span class="eyebrow">AUTO USATE, SCELTE CON CURA</span>
@@ -148,8 +145,8 @@ $automobili = [
                                 <h3><?= htmlspecialchars($auto["marca"] . " " . $auto["modello"]) ?></h3>
                                 <p class="car-version"><?= htmlspecialchars($auto["versione"]) ?></p>
                                 <div class="car-details">
-                                    <span><i class="bi bi-calendar3"></i> <?= (int)$auto["anno"] ?></span>
-                                    <span><i class="bi bi-speedometer2"></i> <?= htmlspecialchars($auto["km"]) ?> km</span>
+                                    <span><i class="bi bi-calendar3"></i> <?= (int)$auto["immatricolazione"] ?></span>
+                                    <span><i class="bi bi-speedometer2"></i> <?= htmlspecialchars($auto["chilometri"]) ?> km</span>
                                     <span><i class="bi bi-fuel-pump"></i> <?= htmlspecialchars($auto["alimentazione"]) ?></span>
                                 </div>
                                 <div class="car-bottom">
