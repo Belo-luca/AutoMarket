@@ -3,8 +3,8 @@ include_once 'db.php';
 session_start();
 
 $_SESSION['loggato'] = true;
-$_SESSION['nome'] = 'marco';
-$_SESSION['id'] = 1;
+$_SESSION['nome'] = 'giulia';
+$_SESSION['id'] = 2 ;
 
 if (!isset($_SESSION['id'])) {
     $_SESSION['id'] = 0;
@@ -141,15 +141,22 @@ if (!empty($idCasuali)) {
                             </div>
                             <div class="car-info">
                                 <h3><?= htmlspecialchars($auto["marca"] . " " . $auto["modello"]) ?></h3>
-                                <p class="car-version"><?= htmlspecialchars($auto["versione"]) ?></p>
                                 <div class="car-details">
                                     <span><i class="bi bi-calendar3"></i> <?= (int)$auto["immatricolazione"] ?></span>
                                     <span><i class="bi bi-speedometer2"></i> <?= htmlspecialchars($auto["chilometri"]) ?> km</span>
-                                    <span><i class="bi bi-fuel-pump"></i> <?= htmlspecialchars($auto["alimentazione"]) ?></span>
+                                    <?php if ($auto["Alimentazione"] === "Elettrica"): ?>
+                                        <span><i class="bi bi-lightning"></i> <?= htmlspecialchars($auto["Alimentazione"]) ?></span>
+                                    <?php elseif ($auto["Alimentazione"] === "Ibrida"): ?>
+                                        <span><i class="bi bi-fuel-pump"></i><i class="bi bi-lightning"></i> <?= htmlspecialchars($auto["Alimentazione"]) ?></span>
+                                    <?php else: ?>
+                                        <span><i class="bi bi-fuel-pump"></i> <?= htmlspecialchars($auto["Alimentazione"]) ?></span>
+                                    <?php endif; ?>
                                 </div>
                                 <div class="car-bottom">
-                                    <strong>€ <?= htmlspecialchars($auto["prezzo"]) ?></strong>
-                                    <a href="dettaglio.php?id=<?= (int)$auto["id"] ?>" class="view-link">Vedi auto <i class="bi bi-arrow-right"></i></a>
+                                    <strong class="prezzo">€ <?= htmlspecialchars($auto["prezzo"]) ?></strong>
+                                </div>
+                                <div class="car-bottom">
+                                    <a href="dettaglio.php?id=<?= (int)$auto["id"] ?>" class="btn btn-dettaglio">Vedi veicolo <i class="bi bi-arrow-right"></i></a>
                                 </div>
                             </div>
                         </article>

@@ -108,6 +108,24 @@ a {
     font-weight: 700;
 }
 
+a.btn.btn-dettaglio {
+    width: 100%;
+    display: inline-block;
+    padding: 8px 14px;
+    border: 0;
+    border-radius: 7px;
+    border:#E5E7EB 2px solid;
+    color: black;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+a.btn.btn-dettaglio:hover {
+    background-color: var(--rosso-scuro);
+    color: #fff;
+}
+
 .btn-main:hover {
     background: var(--rosso-scuro);
     color: #fff;
@@ -471,7 +489,7 @@ a {
 
 .car-bottom strong {
     color: var(--rosso);
-    font-size: 19px;
+    font-size: 25   px;
 }
 
 .view-link {
