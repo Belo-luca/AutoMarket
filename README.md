@@ -40,4 +40,5 @@ In sviluppo.
 
 - Documentazione interna nella cartella `docs/`
 - Mockup e interfaccia grafica su [Figma](https://www.figma.com/design/g1c7J9yaqpLpPjH0w5Fqb6/AutoMarket?node-id=0-1&t=r8N4zV0jB5j0F3T6-1)
+- Prova una simulazione del sito: [link](https://www.figma.com/proto/g1c7J9yaqpLpPjH0w5Fqb6/AutoMarket?node-id=0-1&t=oRBH0WZS186ar16S-1)
 - Appunti e note su [Google Docs](https://docs.google.com/document/d/1I2EIpxV231B1ul_4i1qSDI9Y1jbH5bVOsE-IDpFLCpU/edit?usp=sharing)
