@@ -1,5 +1,5 @@
 <?php
-$envFile = __DIR__ . '/.env';
+$envFile = __DIR__ . '/../.env.automarket';
 $env = file_exists($envFile) ? parse_ini_file($envFile, false, INI_SCANNER_TYPED) : [];
 
 $host = $env['DB_HOST'] ?? getenv('DB_HOST');

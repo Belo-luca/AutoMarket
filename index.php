@@ -2,61 +2,59 @@
 include_once 'db.php';
 session_start();
 
-$_SESSION['loggato'] = TRUE;
+$_SESSION['loggato'] = true;
 $_SESSION['nome'] = 'marco';
+$_SESSION['id'] = 1;
 
-$query = "SELECT id FROM automobili;";
-$risultato = mysqli_query($link, $query);
+if (!isset($_SESSION['id'])) {
+    $_SESSION['id'] = 0;
+}
+
+$query = "SELECT id FROM automobili WHERE utente_id <> ?";
+$stmtId = mysqli_prepare($link, $query);
+mysqli_stmt_bind_param($stmtId, 'i', $_SESSION['id']);
+mysqli_stmt_execute($stmtId);
+$risultato = mysqli_stmt_get_result($stmtId);   
 
 $tuttiId = [];
 while ($riga = mysqli_fetch_assoc($risultato)) {
-    $tuttiId[] = $riga['id'];
+    $tuttiId[] = (int) $riga['id'];
 }
+mysqli_stmt_close($stmtId);
 
 $idCasuali = [];
 if (count($tuttiId) >= 3) {
     $chiaviCasuali = array_rand($tuttiId, 3);
-
     foreach ($chiaviCasuali as $chiave) {
         $idCasuali[] = $tuttiId[$chiave];
     }
 }
 
 $automobili = [];
-$pieno = false;
-$pos_automobili = [];
-do {
-    if (!empty($idCasuali)) {
-        $placeholders = implode(',', array_fill(0, count($idCasuali), '?'));
-        $tipi = str_repeat('i', count($idCasuali));
+if (!empty($idCasuali)) {
+    $placeholders = implode(',', array_fill(0, count($idCasuali), '?'));
+    $tipi = str_repeat('i', count($idCasuali)) . 'i';
 
-        $stmt = mysqli_prepare($link, "SELECT * FROM automobili WHERE id IN ($placeholders)");
-        mysqli_stmt_bind_param($stmt, $tipi, ...array_values($idCasuali));
-        mysqli_stmt_execute($stmt);
+    $sql = "SELECT * FROM automobili WHERE id IN ($placeholders) AND utente_id <> ?";
+    $stmt = mysqli_prepare($link, $sql);
+    $params = array_values($idCasuali);
+    $params[] = (int) $_SESSION['id'];
+    mysqli_stmt_bind_param($stmt, $tipi, ...$params);
+    mysqli_stmt_execute($stmt);
+    $risultatoAuto = mysqli_stmt_get_result($stmt);
 
-        $risultatoAuto = mysqli_stmt_get_result($stmt);
-        while ($riga = mysqli_fetch_assoc($risultatoAuto)) {
-            $pos_automobili[] = $riga;
-        }
-        for ($i = 0; $i < count($pos_automobili); $i++) {
-            if ($_SESSION["id"] == $pos_automobili[$i]["utente_id"]) {
-                for ($j = 0; $j < count($pos_automobili); $j++) {
-                    $pos_automobili[$j] = null;
-                }
-                break;
-            }
-        }
-        mysqli_stmt_close($stmt);
+    while ($riga = mysqli_fetch_assoc($risultatoAuto)) {
+        $automobili[] = $riga;
     }
-    $pieno = true;
-} while (!$pieno);
 
-
+    mysqli_stmt_close($stmt);
+}
 ?>
 <!DOCTYPE html>
 <html lang="it">
 
 <head>
+    <link rel="icon" type="image/png" href="assets/img/Logo_automarket.png">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AutoMarket</title>

@@ -62,9 +62,13 @@ a {
     font-weight: 600;
 }
 
-.nav-link.active,
 .nav-link:hover {
     color: var(--rosso);
+}
+
+.navbar-nav .nav-link.active {
+    color: var(--rosso) !important;
+    font-weight: bold;
 }
 
 /* Azioni utente a destra (Preferiti, Account, Aggiungi) */

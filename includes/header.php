@@ -28,12 +28,23 @@
             </button>
 
             <div class="collapse navbar-collapse" id="menu">
+            <?php
+            $pagina_corrente = basename($_SERVER['PHP_SELF']);
+            ?>
                 <ul class="navbar-nav mx-auto">
                     <li class="nav-item">
-                        <a class="nav-link active" href="index.php"><i class="bi bi-house-door me-1"></i>Home</a>
+                        <a class="nav-link <?= ($pagina_corrente == 'index.php') ? 'active' : ''; ?>" 
+                        aria-current="<?= ($pagina_corrente == 'index.php') ? 'page' : 'false'; ?>" 
+                        href="/../index.php">
+                        <i class="bi bi-house-door me-1"></i>Home
+                        </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="catalogo.php">Catalogo</a>
+                        <a class="nav-link <?= ($pagina_corrente == 'catalogo.php') ? 'active' : ''; ?>" 
+                        aria-current="<?= ($pagina_corrente == 'catalogo.php') ? 'page' : 'false'; ?>" 
+                        href="/../catalogo.php">
+                        Catalogo
+                        </a>
                     </li>
                 </ul>
                 <div class="header-actions d-flex align-items-center gap-3">
@@ -50,3 +61,15 @@
             </div>
         </nav>
     </header>
+    <body>
+        <script>
+            const currentLocation = location.href;
+            const menuItems = document.querySelectorAll('#navbar a');
+            menuItems.forEach(item => {
+            if (item.href === currentLocation) {
+                item.classList.add('active');
+            }
+            });
+        </script>
+    </body>
+        
