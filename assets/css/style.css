@@ -241,7 +241,147 @@ a.btn.btn-dettaglio:hover {
 }
 
 /* ==========================================================================
-   5. SEZIONE HERO (BANNER PRINCIPALE)
+   PREFERITI
+   ========================================================================== */
+   .favorites-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.vehicle-card {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 14px 16px;
+    background: #fff;
+    border: 1px solid var(--bordo);
+    border-radius: 14px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+}
+
+.vehicle-card__media {
+    flex: 0 0 150px;
+    height: 102px;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #f1efe9;
+}
+
+.vehicle-card__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.vehicle-card__body {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.vehicle-card__title {
+    margin: 0 0 3px;
+    font-size: 20px;
+    line-height: 1.2;
+    font-weight: 700;
+    color: var(--testo);
+    letter-spacing: -0.02em;
+}
+
+.vehicle-card__trim {
+    margin: 0 0 2px;
+    font-size: 13px;
+    line-height: 1.35;
+    color: var(--grigio);
+}
+
+.vehicle-card__meta {
+    margin: 0 0 6px;
+    font-size: 13px;
+    line-height: 1.35;
+    color: #5b6370;
+}
+
+.vehicle-card__price {
+    margin: 0;
+    font-size: 20px;
+    line-height: 1.15;
+    font-weight: 800;
+    color: var(--testo);
+}
+
+.vehicle-card__actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: auto;
+    flex-shrink: 0;
+}
+
+.vehicle-card__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 14px;
+    border-radius: 10px;
+    border: 1.5px solid #f2b8bc;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--testo);
+    background-color: #fff;
+    white-space: nowrap;
+}
+
+.vehicle-card__arrow {
+    width: 16px;
+    height: 16px;
+    color: var(--rosso);
+    flex-shrink: 0;
+}
+
+.vehicle-card__fav {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: #f9ecee;
+    color: var(--rosso);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.vehicle-card__fav svg {
+    width: 18px;
+    height: 18px;
+}
+
+@media (max-width: 760px) {
+    .vehicle-card {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+
+    .vehicle-card__media {
+        flex: none;
+        width: 100%;
+        height: 170px;
+    }
+
+    .vehicle-card__actions {
+        margin-left: 0;
+        justify-content: space-between;
+    }
+}
+
+
+/* ==========================================================================
+   SEZIONE HERO (BANNER PRINCIPALE)
    ========================================================================== */
 
 .hero {
@@ -489,7 +629,7 @@ a.btn.btn-dettaglio:hover {
 
 .car-bottom strong {
     color: var(--rosso);
-    font-size: 25   px;
+    font-size: 25px;
 }
 
 .view-link {
