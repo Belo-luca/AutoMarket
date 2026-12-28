@@ -21,6 +21,17 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Write production config (manual run only)
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          printf 'DB_HOST=localhost\nDB_PORT=3306\nDB_NAME=my_holamundo\nDB_USER=holamundo\nDB_PASS=\n' > .env.automarket
+          curl --fail --silent --show-error --ftp-pasv --user "$FTP_USERNAME:$FTP_PASSWORD" -T .env.automarket "ftp://$FTP_SERVER/.env.automarket"
+          rm -f .env.automarket
+
       - name: Deploy to Altervista /automarket
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
